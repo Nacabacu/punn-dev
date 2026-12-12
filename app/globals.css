@@ -108,7 +108,7 @@
   & blockquote p::after {
     content: none;
   }
-  & figure figcaption {
+  & figure:not(.code-block) figcaption {
     @apply text-center;
   }
   & .heading-anchor {

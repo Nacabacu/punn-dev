@@ -1,23 +1,30 @@
 'use client';
 
 import { faMoon, faSun } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useTheme } from 'next-themes';
 
-import IconWrapper from './iconWrapper';
-
-/** Icons are swapped with the `dark:` variant, so this renders correctly before hydration. */
+/**
+ * Icons are swapped with the `dark:` variant, so this renders correctly before hydration.
+ * The wrapping spans matter: Font Awesome's unlayered CSS would override Tailwind's layered `hidden`.
+ */
 const ThemeSwitch = () => {
   const { resolvedTheme, setTheme } = useTheme();
 
   return (
     <button
       type="button"
-      aria-label="Toggle dark mode"
-      className="text-primary dark:text-primaryDark mr-6 flex items-center sm:mr-8"
+      title="Toggle theme"
+      aria-label="Toggle theme"
+      className="text-muted hover:text-accent grid size-9 place-items-center rounded-md transition-colors"
       onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
     >
-      <IconWrapper icon={faMoon} className="h-8 w-8 text-2xl dark:hidden" />
-      <IconWrapper icon={faSun} className="hidden h-8 w-8 text-2xl dark:flex" />
+      <span className="dark:hidden">
+        <FontAwesomeIcon icon={faMoon} />
+      </span>
+      <span className="hidden dark:inline">
+        <FontAwesomeIcon icon={faSun} />
+      </span>
     </button>
   );
 };
