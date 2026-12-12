@@ -5,7 +5,12 @@ import { useEffect, useId, useState } from 'react';
 
 interface MermaidDiagramProps {
   chart: string;
+  /** What the diagram shows (fence title or nearest heading); used as its accessible name. */
+  label?: string;
 }
+
+// Keep each diagram at its natural size; the container scrolls sideways instead of shrinking text.
+const NATURAL_SIZE = { useMaxWidth: false };
 
 /** Builds Mermaid theme variables from the site's CSS tokens so diagrams match light/dark mode. */
 const themeFromTokens = (dark: boolean) => {
@@ -51,15 +56,19 @@ const themeFromTokens = (dark: boolean) => {
 
 /**
  * Mermaid is large, so it is loaded on demand only on pages that contain a diagram.
- * The source is shown until the SVG is ready (and if rendering fails).
+ * The source is shown until the SVG is ready, and with an explanation if rendering fails.
  */
-const MermaidDiagram = ({ chart }: MermaidDiagramProps) => {
+const MermaidDiagram = ({ chart, label }: MermaidDiagramProps) => {
   const { resolvedTheme } = useTheme();
   const id = `mermaid-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const [svg, setSvg] = useState<string>();
+  const [failed, setFailed] = useState(false);
+  const [fullSizeUrl, setFullSizeUrl] = useState<string>();
 
   useEffect(() => {
     let cancelled = false;
+    // A blob URL lets "Open full size" show the SVG on its own in a new tab.
+    let blobUrl: string | undefined;
 
     import('mermaid')
       .then(async ({ default: mermaid }) => {
@@ -68,28 +77,73 @@ const MermaidDiagram = ({ chart }: MermaidDiagramProps) => {
           securityLevel: 'strict',
           theme: 'base',
           themeVariables: themeFromTokens(resolvedTheme === 'dark'),
+          flowchart: NATURAL_SIZE,
+          sequence: NATURAL_SIZE,
+          class: NATURAL_SIZE,
+          state: NATURAL_SIZE,
+          er: NATURAL_SIZE,
+          gantt: NATURAL_SIZE,
+          journey: NATURAL_SIZE,
         });
         const result = await mermaid.render(id, chart);
-        if (!cancelled) setSvg(result.svg);
+        if (!cancelled) {
+          blobUrl = URL.createObjectURL(new Blob([result.svg], { type: 'image/svg+xml' }));
+          setSvg(result.svg);
+          setFullSizeUrl(blobUrl);
+          setFailed(false);
+        }
       })
-      .catch((error) => console.error('Failed to render mermaid diagram', error));
+      .catch((error) => {
+        console.error('Failed to render mermaid diagram', error);
+        if (!cancelled) setFailed(true);
+      });
 
     return () => {
       cancelled = true;
+      if (blobUrl) URL.revokeObjectURL(blobUrl);
     };
   }, [chart, id, resolvedTheme]);
 
+  const name = label ? `Diagram: ${label}` : 'Diagram';
+
   if (!svg) {
-    return <pre className="mermaid-source">{chart}</pre>;
+    return (
+      <figure className="not-prose my-7">
+        {failed && (
+          <figcaption className="text-muted mb-2 text-sm">
+            This diagram couldn&apos;t be drawn, so its source is shown instead.
+          </figcaption>
+        )}
+        <pre className="mermaid-source !my-0">{chart}</pre>
+      </figure>
+    );
   }
 
   return (
-    <div
-      className="mermaid-diagram not-prose"
-      role="img"
-      aria-label="Diagram"
-      dangerouslySetInnerHTML={{ __html: svg }}
-    />
+    <figure className="not-prose my-7">
+      <div
+        className="mermaid-diagram !my-0"
+        role="img"
+        aria-label={name}
+        dangerouslySetInnerHTML={{ __html: svg }}
+      />
+      <figcaption className="text-muted mt-2 flex flex-wrap items-start gap-x-5 gap-y-1 text-sm">
+        {fullSizeUrl && (
+          <a
+            href={fullSizeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-link underline-offset-4 hover:underline"
+          >
+            Open full size
+          </a>
+        )}
+        <details className="min-w-0 grow">
+          <summary className="hover:text-link w-fit cursor-pointer">Diagram source</summary>
+          <pre className="mermaid-source !mt-2 !mb-0">{chart}</pre>
+        </details>
+      </figcaption>
+    </figure>
   );
 };
 

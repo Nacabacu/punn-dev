@@ -10,10 +10,8 @@ import Container from './container';
 import ThemeSwitch from './themeSwitch';
 import Webring from './webring';
 
-const LINKS = [
-  { name: 'Blog', url: BLOGS_URL, match: [BLOGS_URL, BLOG_URL] },
-  { name: 'Tags', url: TAG_URL, match: [TAG_URL] },
-];
+// Tags lives in the footer until tags hold more than one post each.
+const LINKS = [{ name: 'Blog', url: BLOGS_URL, match: [BLOGS_URL, BLOG_URL, TAG_URL] }];
 
 const isActive = (pathname: string, prefixes: string[]) =>
   prefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
@@ -32,7 +30,7 @@ const Navbar = () => {
         <Link href={HOME_URL} className="text-lg font-semibold tracking-tight" title="Home">
           punn<span className="text-accent">.</span>dev
         </Link>
-        <nav className="flex items-center gap-1 sm:gap-2">
+        <nav aria-label="Main" className="flex items-center gap-1 sm:gap-2">
           {LINKS.map(({ name, url, match }) => {
             const active = isActive(pathname, match);
             return (
@@ -41,7 +39,7 @@ const Navbar = () => {
                 href={url}
                 aria-current={active ? 'page' : undefined}
                 className={clsx(
-                  'rounded-md px-2.5 py-1.5 text-sm transition-colors',
+                  'rounded-md px-3 py-2.5 text-sm transition-colors sm:px-2.5 sm:py-1.5',
                   active ? 'text-fg bg-surface font-medium' : 'text-muted hover:text-fg',
                 )}
               >

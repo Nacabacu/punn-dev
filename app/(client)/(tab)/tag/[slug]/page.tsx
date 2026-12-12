@@ -50,7 +50,7 @@ const TagPage = async ({ params }: Params) => {
         title={<span className="lowercase">#{tag?.name ?? slug}</span>}
         description={`${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`}
       />
-      <PostList posts={posts} />
+      <PostList posts={posts} headingAs="h2" />
     </>
   );
 };

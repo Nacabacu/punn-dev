@@ -11,6 +11,7 @@ export const DEFAULT_OG_IMAGE = `${WEBSITE_URL}/default-og.png`;
 export const AUTHOR = {
   name: 'Punn Nararatwong',
   role: 'a full stack developer',
+  bio: 'I write about web development and the tools I use, plus whatever else interests me at the moment.',
   github: 'https://github.com/Nacabacu',
   instagram: 'https://www.instagram.com/p.nacabacu',
   linkedin: 'https://th.linkedin.com/in/punn-nararatwong-4a7b5814a',
