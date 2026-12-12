@@ -184,7 +184,14 @@
 }
 /* Expanded diagram: a centred in-page popup; the diagram inside keeps its natural size. */
 .mermaid-dialog {
-  @apply border-border bg-surface text-fg m-auto max-h-[90dvh] max-w-[95vw] overflow-auto rounded-xl border p-0 shadow-2xl;
+  @apply border-border bg-surface text-fg m-auto max-h-[90dvh] max-w-[95vw] overflow-hidden rounded-xl border p-0 shadow-2xl;
+}
+/* The header stays put; only the body scrolls, so the close button can't be panned away. */
+.mermaid-dialog[open] {
+  @apply flex flex-col;
+}
+.popup-body {
+  @apply min-h-0 overflow-auto overscroll-contain;
 }
 .mermaid-dialog::backdrop {
   background: color-mix(in oklab, black 60%, transparent);

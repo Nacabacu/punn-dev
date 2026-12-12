@@ -159,7 +159,7 @@ const MermaidDiagram = ({ chart, label }: MermaidDiagramProps) => {
         }}
         className="mermaid-dialog"
       >
-        <div className="sticky top-0 z-10 flex justify-end p-2">
+        <div className="flex shrink-0 justify-end p-2">
           <button
             type="button"
             onClick={() => dialogRef.current?.close()}
@@ -169,12 +169,14 @@ const MermaidDiagram = ({ chart, label }: MermaidDiagramProps) => {
             <span className="sr-only">Close</span>
           </button>
         </div>
-        <div
-          className="w-max px-6 pb-6"
-          role="img"
-          aria-label={name}
-          dangerouslySetInnerHTML={{ __html: expanded ? (expandedSvg ?? '') : '' }}
-        />
+        <div className="popup-body">
+          <div
+            className="w-max px-6 pb-6"
+            role="img"
+            aria-label={name}
+            dangerouslySetInnerHTML={{ __html: expanded ? (expandedSvg ?? '') : '' }}
+          />
+        </div>
       </dialog>
     </figure>
   );
