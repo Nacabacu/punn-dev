@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import PostOutline from '@/components/blog/postOutline';
 import TagChip from '@/components/tagChip';
 import TextLink from '@/components/textLink';
-import { AUTHOR, BLOG_URL, BLOGS_URL, WEBSITE_URL } from '@/const';
+import { BLOG_URL, BLOGS_URL, WEBSITE_URL } from '@/const';
 import { getAdjacentPosts, getAllPosts, getPost } from '@/lib/blog/content';
 import { getOutline } from '@/lib/blog/outline';
 import { renderMarkdown } from '@/lib/blog/render';
@@ -72,33 +72,6 @@ const AdjacentLink = ({
 // Short posts don't need an outline; it appears once a post has this many sections.
 const OUTLINE_MIN_HEADINGS = 4;
 
-const AuthorNote = () => (
-  <aside
-    aria-label="About the author"
-    className="border-border bg-surface mt-16 flex flex-col gap-3 rounded-lg border p-5"
-  >
-    <p className="text-sm leading-6">{AUTHOR.bio}</p>
-    <p className="flex gap-5 text-sm">
-      <a
-        href={AUTHOR.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-link -my-2 inline-block py-2 underline-offset-4 hover:underline"
-      >
-        GitHub
-      </a>
-      <a
-        href={AUTHOR.linkedin}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-link -my-2 inline-block py-2 underline-offset-4 hover:underline"
-      >
-        LinkedIn
-      </a>
-    </p>
-  </aside>
-);
-
 const BlogPage = async ({ params }: Params) => {
   const { slug } = await params;
   const post = getPost(slug);
@@ -138,10 +111,8 @@ const BlogPage = async ({ params }: Params) => {
       <div className="prose prose-blog sm:prose-lg max-w-none">{content}</div>
       <div id="post-end" aria-hidden />
 
-      <AuthorNote />
-
       {(newer || older) && (
-        <nav aria-label="More posts" className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <nav aria-label="More posts" className="mt-16 flex flex-col gap-3 sm:flex-row">
           <AdjacentLink post={older} label="Previous post" align="left" />
           <AdjacentLink post={newer} label="Next post" align="right" />
         </nav>
