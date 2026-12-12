@@ -1,16 +1,30 @@
 [
   {
+    "visibility": "public",
     "name": "Punn.dev",
-    "description": "Personal blog site.",
+    "description": "This site: a personal blog with a markdown engine and a local writing studio.",
     "url": "https://punn.dev",
     "githubUrl": "https://github.com/Nacabacu/punn-dev",
     "image": "/images/projects/punn-dev.jpg"
   },
   {
+    "visibility": "public",
     "name": "Genshin Planner",
-    "description": "Game farming planner",
+    "description": "A minimal planner for what to farm in Genshin Impact.",
     "url": "https://genshin-planner.punn.dev/",
     "githubUrl": "https://github.com/Nacabacu/minimal-genshin-planner",
     "image": "/images/projects/genshin-planner.jpg"
+  },
+  {
+    "visibility": "private",
+    "name": "Yakuta",
+    "description": "Plays your Spotify songs with synced lyrics and a Thai translation under every line.",
+    "image": "/images/projects/yakuta/card-{theme}.jpg"
+  },
+  {
+    "visibility": "private",
+    "name": "My Money",
+    "description": "A one-person finance dashboard: net worth, investments, debts, budget, retirement and tax.",
+    "image": "/images/projects/my-money/card.jpg"
   }
 ]

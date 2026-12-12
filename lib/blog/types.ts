@@ -35,10 +35,28 @@ export interface Post extends PostMeta {
   body: string;
 }
 
-export interface Project {
+/**
+ * An image path. `{theme}` in it is replaced with `light` or `dark`, for screenshots taken in both
+ * themes, e.g. `/images/projects/yakuta/{theme}-song.jpg`.
+ */
+export type ThemedSrc = string;
+
+interface ProjectBase {
   name: string;
   description: string;
+  image: ThemedSrc;
+}
+
+/** Live and open source: the card links out to the site and the repo. */
+export interface PublicProject extends ProjectBase {
+  visibility: 'public';
   url: string;
   githubUrl: string;
-  image: string;
 }
+
+/** Closed source: the card describes it, with no links. */
+export interface PrivateProject extends ProjectBase {
+  visibility: 'private';
+}
+
+export type Project = PublicProject | PrivateProject;
