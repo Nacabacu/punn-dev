@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Punn.dev",
+    "description": "Personal blog site.",
+    "url": "https://punn.dev",
+    "githubUrl": "https://github.com/Nacabacu/punn-dev",
+    "image": "/images/projects/punn-dev.jpg"
+  },
+  {
+    "name": "Genshin Planner",
+    "description": "Game farming planner",
+    "url": "https://genshin-planner.punn.dev/",
+    "githubUrl": "https://github.com/Nacabacu/minimal-genshin-planner",
+    "image": "/images/projects/genshin-planner.jpg"
+  }
+]
