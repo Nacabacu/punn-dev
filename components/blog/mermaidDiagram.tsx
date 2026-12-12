@@ -79,7 +79,6 @@ const MermaidDiagram = ({ chart, label }: MermaidDiagramProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
   // The full-size copy is only in the page while the popup is open.
   const [expanded, setExpanded] = useState(false);
-  const titleId = `${id}-title`;
   const expandedSvg = useMemo(() => (svg ? toNaturalSize(svg, id) : undefined), [svg, id]);
 
   useEffect(() => {
@@ -153,28 +152,25 @@ const MermaidDiagram = ({ chart, label }: MermaidDiagramProps) => {
       {/* In-page popup at natural size; Esc, the close button or a click on the backdrop closes it. */}
       <dialog
         ref={dialogRef}
-        aria-labelledby={titleId}
+        aria-label={name}
         onClose={() => setExpanded(false)}
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
         className="mermaid-dialog"
       >
-        <div className="border-border bg-surface sticky top-0 z-10 flex items-center justify-between gap-4 border-b px-4 py-2">
-          <p id={titleId} className="text-muted truncate text-sm">
-            {label || 'Diagram'}
-          </p>
+        <div className="sticky top-0 z-10 flex justify-end p-2">
           <button
             type="button"
             onClick={() => dialogRef.current?.close()}
-            className="text-muted hover:text-fg grid size-9 shrink-0 cursor-pointer place-items-center rounded-md"
+            className="text-muted hover:text-fg bg-surface grid size-9 shrink-0 cursor-pointer place-items-center rounded-md"
           >
             <FontAwesomeIcon icon={faXmark} />
             <span className="sr-only">Close</span>
           </button>
         </div>
         <div
-          className="w-max p-6"
+          className="w-max px-6 pb-6"
           role="img"
           aria-label={name}
           dangerouslySetInnerHTML={{ __html: expanded ? (expandedSvg ?? '') : '' }}
