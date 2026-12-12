@@ -18,11 +18,11 @@ interface Params {
 
 export const generateStaticParams = () => getAllPosts().map(({ slug }) => ({ slug }));
 
-export async function generateMetadata({ params }: Params): Promise<Metadata | undefined> {
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) {
-    return;
+    return { title: 'Page not found' };
   }
 
   return {

@@ -14,6 +14,9 @@ export const generateStaticParams = () => getAllTags().map(({ slug }) => ({ slug
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
+  if (getPostsByTag(slug).length === 0) {
+    return { title: 'Page not found' };
+  }
   return {
     title: `#${slug}`,
     description: `Posts with the tag ${slug}`,

@@ -6,7 +6,7 @@ export const PROJECTS_URL = '/projects';
 export const FEED_URL = '/feed.xml';
 export const WEBSITE_URL =
   process.env.NODE_ENV === 'development' ? 'http://localhost:3000' : 'https://punn.dev';
-export const DEFAULT_OG_IMAGE = `${WEBSITE_URL}/default-og.png`;
+export const DEFAULT_OG_IMAGE = `${WEBSITE_URL}/api/og`;
 
 export const AUTHOR = {
   name: 'Punn Nararatwong',

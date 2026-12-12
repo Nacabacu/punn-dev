@@ -60,6 +60,8 @@ export const metadata: Metadata = {
       type: 'image/png',
     },
   },
+  // Large preview on X, Slack and other Twitter-card readers; they fall back to the Open Graph image.
+  twitter: { card: 'summary_large_image' },
 };
 
 const RootLayout = ({
