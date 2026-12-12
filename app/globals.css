@@ -178,12 +178,20 @@
 
 /* ---------- Mermaid ---------- */
 .mermaid-diagram {
-  @apply border-border bg-surface my-7 flex justify-center-safe overflow-x-auto rounded-lg border p-4;
+  @apply border-border bg-surface my-7 flex justify-center rounded-lg border p-4;
 }
-/* Tailwind's preflight caps svg at 100% width; diagrams keep their natural size and scroll instead. */
-.mermaid-diagram svg {
+/* Expanded diagram: a centred in-page popup; the diagram inside keeps its natural size. */
+.mermaid-dialog {
+  @apply border-border bg-surface text-fg m-auto max-h-[90dvh] max-w-[95vw] overflow-auto rounded-xl border p-0 shadow-2xl;
+}
+.mermaid-dialog::backdrop {
+  background: color-mix(in oklab, black 60%, transparent);
+}
+.mermaid-dialog svg {
   max-width: none;
-  flex-shrink: 0;
+}
+html:has(.mermaid-dialog[open]) {
+  overflow: hidden;
 }
 .mermaid-source {
   @apply border-border text-muted my-7 overflow-x-auto rounded-lg border border-dashed p-4 font-mono text-sm whitespace-pre;

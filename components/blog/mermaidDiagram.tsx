@@ -1,7 +1,9 @@
 'use client';
 
+import { faExpand, faXmark } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useTheme } from 'next-themes';
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 
 interface MermaidDiagramProps {
   chart: string;
@@ -9,8 +11,19 @@ interface MermaidDiagramProps {
   label?: string;
 }
 
-// Keep each diagram at its natural size; the container scrolls sideways instead of shrinking text.
-const NATURAL_SIZE = { useMaxWidth: false };
+/**
+ * In the article a diagram fits the column (Mermaid's default `width="100%"` plus a max-width).
+ * The expanded view sets the SVG to its natural pixel width instead, so text reads at full size.
+ */
+const toNaturalSize = (svg: string, id: string) => {
+  // A second copy of the SVG needs its own ids, or its styles and arrow markers collide with the first.
+  svg = svg.replaceAll(id, `${id}-full`);
+  const width = svg.match(/viewBox="[\d.-]+ [\d.-]+ ([\d.]+) [\d.]+"/)?.[1];
+  if (!width) return svg;
+  return svg
+    .replace(/(<svg[^>]*?)\swidth="100%"/, `$1 width="${width}"`)
+    .replace(/(<svg[^>]*?)\sstyle="max-width:[^"]*"/, '$1');
+};
 
 /** Builds Mermaid theme variables from the site's CSS tokens so diagrams match light/dark mode. */
 const themeFromTokens = (dark: boolean) => {
@@ -63,12 +76,14 @@ const MermaidDiagram = ({ chart, label }: MermaidDiagramProps) => {
   const id = `mermaid-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const [svg, setSvg] = useState<string>();
   const [failed, setFailed] = useState(false);
-  const [fullSizeUrl, setFullSizeUrl] = useState<string>();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  // The full-size copy is only in the page while the popup is open.
+  const [expanded, setExpanded] = useState(false);
+  const titleId = `${id}-title`;
+  const expandedSvg = useMemo(() => (svg ? toNaturalSize(svg, id) : undefined), [svg, id]);
 
   useEffect(() => {
     let cancelled = false;
-    // A blob URL lets "Open full size" show the SVG on its own in a new tab.
-    let blobUrl: string | undefined;
 
     import('mermaid')
       .then(async ({ default: mermaid }) => {
@@ -77,19 +92,10 @@ const MermaidDiagram = ({ chart, label }: MermaidDiagramProps) => {
           securityLevel: 'strict',
           theme: 'base',
           themeVariables: themeFromTokens(resolvedTheme === 'dark'),
-          flowchart: NATURAL_SIZE,
-          sequence: NATURAL_SIZE,
-          class: NATURAL_SIZE,
-          state: NATURAL_SIZE,
-          er: NATURAL_SIZE,
-          gantt: NATURAL_SIZE,
-          journey: NATURAL_SIZE,
         });
         const result = await mermaid.render(id, chart);
         if (!cancelled) {
-          blobUrl = URL.createObjectURL(new Blob([result.svg], { type: 'image/svg+xml' }));
           setSvg(result.svg);
-          setFullSizeUrl(blobUrl);
           setFailed(false);
         }
       })
@@ -100,7 +106,6 @@ const MermaidDiagram = ({ chart, label }: MermaidDiagramProps) => {
 
     return () => {
       cancelled = true;
-      if (blobUrl) URL.revokeObjectURL(blobUrl);
     };
   }, [chart, id, resolvedTheme]);
 
@@ -128,21 +133,53 @@ const MermaidDiagram = ({ chart, label }: MermaidDiagramProps) => {
         dangerouslySetInnerHTML={{ __html: svg }}
       />
       <figcaption className="text-muted mt-2 flex flex-wrap items-start gap-x-5 gap-y-1 text-left text-sm">
-        {fullSizeUrl && (
-          <a
-            href={fullSizeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-link underline-offset-4 hover:underline"
-          >
-            Open full size
-          </a>
-        )}
+        <button
+          type="button"
+          onClick={() => {
+            setExpanded(true);
+            dialogRef.current?.showModal();
+          }}
+          className="hover:text-link -my-1 inline-flex cursor-pointer items-center gap-1.5 py-1"
+        >
+          <FontAwesomeIcon icon={faExpand} className="size-3" />
+          Expand
+        </button>
         <details className="min-w-0 grow">
           <summary className="hover:text-link w-fit cursor-pointer">Diagram source</summary>
           <pre className="mermaid-source !mt-2 !mb-0">{chart}</pre>
         </details>
       </figcaption>
+
+      {/* In-page popup at natural size; Esc, the close button or a click on the backdrop closes it. */}
+      <dialog
+        ref={dialogRef}
+        aria-labelledby={titleId}
+        onClose={() => setExpanded(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+        className="mermaid-dialog"
+      >
+        <div className="border-border bg-surface sticky top-0 z-10 flex items-center justify-between gap-4 border-b px-4 py-2">
+          <p id={titleId} className="text-muted truncate text-sm">
+            {label || 'Diagram'}
+          </p>
+          <button
+            type="button"
+            onClick={() => dialogRef.current?.close()}
+            className="text-muted hover:text-fg grid size-9 shrink-0 cursor-pointer place-items-center rounded-md"
+          >
+            <FontAwesomeIcon icon={faXmark} />
+            <span className="sr-only">Close</span>
+          </button>
+        </div>
+        <div
+          className="w-max p-6"
+          role="img"
+          aria-label={name}
+          dangerouslySetInnerHTML={{ __html: expanded ? (expandedSvg ?? '') : '' }}
+        />
+      </dialog>
     </figure>
   );
 };
