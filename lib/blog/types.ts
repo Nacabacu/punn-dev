@@ -52,6 +52,8 @@ export interface PublicProject extends ProjectBase {
   visibility: 'public';
   url: string;
   githubUrl: string;
+  /** This site itself: "visiting" it from its own card opens a joke dialog instead. */
+  isThisSite?: boolean;
 }
 
 /** Closed source: the card describes it, with no links. */

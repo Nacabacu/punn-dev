@@ -41,11 +41,11 @@ const ProjectPage = () => {
 
   return (
     <>
-      <Header title="Projects" description="Things I have built." />
+      <Header title="Projects" />
       <Section
         id="public"
         title="Public"
-        description="Live, with the source on GitHub."
+        description="Source code is public on GitHub."
         projects={projects.filter((project) => project.visibility === 'public')}
       />
       <Section
