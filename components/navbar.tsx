@@ -5,14 +5,17 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useSyncExternalStore } from 'react';
 
-import { BLOG_URL, BLOGS_URL, HOME_URL, TAG_URL } from '@/const';
+import { BLOG_URL, BLOGS_URL, HOME_URL, PROJECTS_URL, TAG_URL } from '@/const';
 
 import Container from './container';
 import ThemeSwitch from './themeSwitch';
 import Webring from './webring';
 
 // Tags lives in the footer until tags hold more than one post each.
-const LINKS = [{ name: 'Blog', url: BLOGS_URL, match: [BLOGS_URL, BLOG_URL, TAG_URL] }];
+const LINKS = [
+  { name: 'Blog', url: BLOGS_URL, match: [BLOGS_URL, BLOG_URL, TAG_URL] },
+  { name: 'Projects', url: PROJECTS_URL, match: [PROJECTS_URL] },
+];
 
 const isActive = (pathname: string, prefixes: string[]) =>
   prefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));

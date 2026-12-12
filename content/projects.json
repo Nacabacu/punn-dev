@@ -1,16 +1,31 @@
 [
   {
+    "visibility": "public",
     "name": "Punn.dev",
-    "description": "Personal blog site.",
+    "description": "It's here! My personal blog, which haven't updated in a long time.",
     "url": "https://punn.dev",
     "githubUrl": "https://github.com/Nacabacu/punn-dev",
-    "image": "/images/projects/punn-dev.jpg"
+    "image": "/images/projects/punn-dev-dark.jpg",
+    "isThisSite": true
   },
   {
+    "visibility": "public",
     "name": "Genshin Planner",
-    "description": "Game farming planner",
+    "description": "I used to play Genshin Impact and wanted to optimize the way I farm materials. It's now obsolete.",
     "url": "https://genshin-planner.punn.dev/",
     "githubUrl": "https://github.com/Nacabacu/minimal-genshin-planner",
     "image": "/images/projects/genshin-planner.jpg"
+  },
+  {
+    "visibility": "private",
+    "name": "Yakuta",
+    "description": "I'm learning Japanese and love J-Pop, so I built this to learn and listen at the same time. I wanted to publish it, but the legal side makes it quite hard.",
+    "image": "/images/projects/yakuta/card-upnext.jpg"
+  },
+  {
+    "visibility": "private",
+    "name": "My Money",
+    "description": "I've been using an expense app with Excel to keep track the expenses and investments, but it was quite hard to see my overall finances. This website helps me see every aspect: investments, expenses, debt, retirement plan, tax and more.",
+    "image": "/images/projects/my-money/card-hidden-nav.jpg"
   }
 ]

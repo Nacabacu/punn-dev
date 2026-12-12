@@ -11,7 +11,9 @@ const NotFoundTemplate = () => (
   <div className="flex grow flex-col items-center justify-center px-6 py-24 text-center">
     <p className="text-accent font-mono text-6xl font-bold">404</p>
     <h1 className="mt-4 max-w-md text-xl font-semibold">Nothing here but an empty &lt;div&gt;.</h1>
-    <p className="text-muted mt-2 text-sm">The page you asked for doesn&apos;t exist.</p>
+    <p className="text-muted mt-2 text-sm">
+      Oh, actually, it&apos;s not empty. But there&apos;s nothing here anyway.
+    </p>
     <div className="mt-8 flex flex-wrap justify-center gap-3">
       {LINKS.map(({ url, label }, i) => (
         <Link

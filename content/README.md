@@ -51,7 +51,15 @@ sequenceDiagram
 
 ## Projects
 
-`content/projects.json`, with images under `public/images/projects/`.
+`content/projects.json` lists every project card, in order, with images under
+`public/images/projects/`. `"visibility"` decides the section:
+
+- `"public"`: needs `url` and `githubUrl`; the card links to both. Set `"isThisSite": true` on
+  this site's own card: "visiting" it opens a joke dialog instead of reloading the page.
+- `"private"`: name, description and image only; the card has no links.
+
+`{theme}` in an image path is replaced with `light` or `dark`, for screenshots taken in both themes,
+e.g. `/images/projects/yakuta/card-{theme}.jpg`.
 
 ## Adding a markdown feature
 
