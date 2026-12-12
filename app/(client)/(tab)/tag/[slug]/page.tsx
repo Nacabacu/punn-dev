@@ -1,16 +1,14 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import BlogCard from '@/components/blogCard';
 import Header from '@/components/header';
+import PostList from '@/components/postList';
 import { DEFAULT_OG_IMAGE, TAG_URL, WEBSITE_URL } from '@/const';
-import { getAllTags, getPostsByTag } from '@/lib/blog/content';
+import { getAllTags, getPostsByTag, getTag } from '@/lib/blog/content';
 
 interface Params {
   params: Promise<{ slug: string }>;
 }
-
-export const dynamicParams = false;
 
 export const generateStaticParams = () => getAllTags().map(({ slug }) => ({ slug }));
 
@@ -44,14 +42,15 @@ const TagPage = async ({ params }: Params) => {
     notFound();
   }
 
+  const tag = getTag(slug);
+
   return (
     <>
-      <Header title={`#${slug}`} />
-      <div className="flex w-full flex-col gap-4">
-        {posts.map((post) => (
-          <BlogCard key={post.slug} post={post} />
-        ))}
-      </div>
+      <Header
+        title={<span className="lowercase">#{tag?.name ?? slug}</span>}
+        description={`${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`}
+      />
+      <PostList posts={posts} />
     </>
   );
 };

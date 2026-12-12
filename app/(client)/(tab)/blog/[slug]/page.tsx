@@ -1,18 +1,17 @@
 import { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import Header from '@/components/header';
-import TagButton from '@/components/tagButton';
-import { BLOG_URL, WEBSITE_URL } from '@/const';
-import { getAllPosts, getPost } from '@/lib/blog/content';
+import TagChip from '@/components/tagChip';
+import { BLOG_URL, BLOGS_URL, WEBSITE_URL } from '@/const';
+import { getAdjacentPosts, getAllPosts, getPost } from '@/lib/blog/content';
 import { renderMarkdown } from '@/lib/blog/render';
+import type { PostMeta } from '@/lib/blog/types';
 import { formatDate } from '@/utils/date';
 
 interface Params {
   params: Promise<{ slug: string }>;
 }
-
-export const dynamicParams = false;
 
 export const generateStaticParams = () => getAllPosts().map(({ slug }) => ({ slug }));
 
@@ -44,6 +43,29 @@ export async function generateMetadata({ params }: Params): Promise<Metadata | u
   };
 }
 
+const AdjacentLink = ({
+  post,
+  label,
+  align,
+}: {
+  post?: PostMeta;
+  label: string;
+  align: 'left' | 'right';
+}) =>
+  post ? (
+    <Link
+      href={`${BLOG_URL}/${post.slug}`}
+      className={`group border-border hover:border-accent flex flex-1 flex-col gap-1 rounded-lg border p-4 transition-colors ${align === 'right' ? 'sm:text-right' : ''}`}
+    >
+      <span className="text-muted font-mono text-xs">{label}</span>
+      <span className="group-hover:text-link font-medium text-pretty transition-colors">
+        {post.title}
+      </span>
+    </Link>
+  ) : (
+    <span className="hidden flex-1 sm:block" />
+  );
+
 const BlogPage = async ({ params }: Params) => {
   const { slug } = await params;
   const post = getPost(slug);
@@ -52,29 +74,40 @@ const BlogPage = async ({ params }: Params) => {
   }
 
   const content = await renderMarkdown(post.body);
-  const proseBaseStyle = 'prose prose-stone dark:prose-invert';
-  const prosePTagStyle =
-    'prose-p:text-md prose-p:leading-7 sm:prose-p:text-lg sm:prose-p:leading-8';
-  const proseBlockquoteStyle =
-    'prose-blockquote:text-md prose-blockquote:leading-7 sm:prose-blockquote:text-lg sm:prose-blockquote:leading-8';
-  const proseLiStyle =
-    'prose-li:text-md prose-li:leading-7 sm:prose-li:text-lg sm:prose-li:leading-8';
-  const proseH4Style = 'prose-h4:text-lg prose-h4:leading-9';
-  const articleStyle = `w-full text-start ${proseBaseStyle} ${prosePTagStyle} ${proseBlockquoteStyle} ${proseLiStyle} ${proseH4Style}`;
+  const { newer, older } = getAdjacentPosts(post.slug);
 
   return (
-    <>
-      <Header title={post.title} />
-      <time dateTime={post.publishedAt} className="text-primary dark:text-primaryDark text-center">
-        {formatDate(post.publishedAt)}
-      </time>
-      <div className="mt-4 mb-8 text-center">
-        {post.tags.map((tag) => (
-          <TagButton key={tag.slug} name={tag.name} slug={tag.slug} />
-        ))}
-      </div>
-      <article className={articleStyle}>{content}</article>
-    </>
+    <article className="pt-10 sm:pt-14">
+      <header className="border-border mb-10 border-b pb-8">
+        <Link href={BLOGS_URL} className="text-muted hover:text-fg text-sm transition-colors">
+          ← All posts
+        </Link>
+        <h1 className="mt-6 text-3xl leading-tight font-bold tracking-tight text-balance sm:text-4xl">
+          {post.title}
+        </h1>
+        <p className="text-muted mt-4 font-mono text-sm">
+          <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+          <span className="mx-2">·</span>
+          {post.readingMinutes} min read
+        </p>
+        {post.tags.length > 0 && (
+          <div className="mt-5 flex flex-wrap gap-2">
+            {post.tags.map((tag) => (
+              <TagChip key={tag.slug} tag={tag} />
+            ))}
+          </div>
+        )}
+      </header>
+
+      <div className="prose prose-blog sm:prose-lg max-w-none">{content}</div>
+
+      {(newer || older) && (
+        <nav className="border-border mt-16 flex flex-col gap-3 border-t pt-8 sm:flex-row">
+          <AdjacentLink post={older} label="← Previous" align="left" />
+          <AdjacentLink post={newer} label="Next →" align="right" />
+        </nav>
+      )}
+    </article>
   );
 };
 

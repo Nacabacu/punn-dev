@@ -38,3 +38,6 @@ next-env.d.ts
 # sitemap
 /public/sitemap*
 /public/rss.xml
+# local agent tooling
+/.claude/worktrees/
+/.claude/launch.json

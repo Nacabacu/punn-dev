@@ -1,27 +1,22 @@
-import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
-import IconWrapper from './iconWrapper';
-import LinkWrapper from './linkWrapper';
+import Link from 'next/link';
 
-interface NotFoundProps {
-  notFoundMessage: string;
+interface NotFoundTemplateProps {
+  message: string;
   url: string;
-  icon?: IconDefinition;
+  linkLabel: string;
 }
 
-const NotFoundTemplate = ({ notFoundMessage, url, icon }: NotFoundProps) => {
-  return (
-    <div className="bg-background dark:bg-backgroundDark flex h-full grow flex-col items-center justify-center">
-      <div className="text-primary dark:text-primaryDark text-2xl font-extrabold">
-        {notFoundMessage}
-      </div>
-      <LinkWrapper url={url}>
-        <div className="mt-8 flex items-center space-x-2 text-xl">
-          <span>Back to Blog</span>
-          {icon && <IconWrapper className="h-7 w-7 text-xl" icon={icon} />}
-        </div>
-      </LinkWrapper>
-    </div>
-  );
-};
+const NotFoundTemplate = ({ message, url, linkLabel }: NotFoundTemplateProps) => (
+  <div className="flex grow flex-col items-center justify-center py-24 text-center">
+    <p className="text-accent font-mono text-6xl font-bold">404</p>
+    <h1 className="mt-4 text-xl font-semibold">{message}</h1>
+    <Link
+      href={url}
+      className="border-border hover:border-accent hover:text-link mt-8 rounded-full border px-4 py-2 text-sm transition-colors"
+    >
+      ← {linkLabel}
+    </Link>
+  </div>
+);
 
 export default NotFoundTemplate;

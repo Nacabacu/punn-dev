@@ -13,8 +13,8 @@ const ProjectPage = () => {
 
   return (
     <>
-      <Header title="Projects" />
-      <div className="grid w-full grid-cols-1 gap-4">
+      <Header title="Projects" description="Things I have built." />
+      <div className="grid gap-5 sm:grid-cols-2">
         {projects.map((project) => (
           <ProjectCard key={project.name} project={project} />
         ))}
