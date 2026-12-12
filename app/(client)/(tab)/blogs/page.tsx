@@ -21,7 +21,7 @@ const BlogsPage = () => {
 
   return (
     <>
-      <Header title="Blog" description={`${posts.length} posts on code, tools and life.`} />
+      <Header title="Blog" />
       <div className="flex flex-col gap-10">
         {[...groupByYear(posts)].map(([year, yearPosts]) => (
           <section key={year}>
