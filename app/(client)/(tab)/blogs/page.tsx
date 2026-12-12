@@ -1,25 +1,26 @@
-import BlogCard from '@/components/blogCard';
-import Header from '@/components/header';
-import { getAllPost } from '@/lib/sanity';
 import { Metadata } from 'next';
 
-export const revalidate = 60;
+import BlogCard from '@/components/blogCard';
+import Header from '@/components/header';
+import { getAllPosts } from '@/lib/blog/content';
 
 export const metadata: Metadata = {
   title: 'Blogs',
 };
 
-const BlogPage = async () => {
-  const postList = await getAllPost();
+const BlogsPage = () => {
+  const posts = getAllPosts();
 
   return (
     <>
       <Header title="Blogs" />
       <div className="flex w-full flex-col gap-4">
-        {postList?.map((post) => <BlogCard key={post.slug.current} post={post} />)}
+        {posts.map((post) => (
+          <BlogCard key={post.slug} post={post} />
+        ))}
       </div>
     </>
   );
 };
 
-export default BlogPage;
+export default BlogsPage;

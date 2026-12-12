@@ -1,12 +1,15 @@
 /* eslint-disable jsx-a11y/alt-text */
 /* eslint-disable @next/next/no-img-element */
 /* eslint-disable react/no-unknown-property */
-import { getPost } from '@/lib/sanity';
+import { getAllPosts, getPost } from '@/lib/blog/content';
 import { ImageResponse } from 'next/og';
 
+export const dynamicParams = false;
+
+export const generateStaticParams = () => getAllPosts().map(({ slug }) => ({ slug }));
+
 export async function GET(_request: Request, { params }: { params: { slug: string } }) {
-  const { slug } = params;
-  const post = await getPost(slug);
+  const post = getPost(params.slug);
 
   if (!post) {
     return new Response('Error: post not found', {
@@ -31,7 +34,7 @@ export async function GET(_request: Request, { params }: { params: { slug: strin
         >
           {ogTitle ?? title}
         </div>
-        {tags && (
+        {tags.length > 0 && (
           <div tw="p-8 ml-auto flex">
             {tags.map((tag, index) => (
               <div

@@ -1,10 +1,12 @@
-import { BLOG_URL, WEBSITE_URL } from '@/const';
-import { getAllPost } from '@/lib/sanity';
-import { NextResponse } from 'next/server';
 import RSS from 'rss';
 
-export async function GET() {
-  const feedOptions: RSS.FeedOptions = {
+import { BLOG_URL, WEBSITE_URL } from '@/const';
+import { getAllPosts } from '@/lib/blog/content';
+
+export const dynamic = 'force-static';
+
+export function GET() {
+  const feed = new RSS({
     title: 'Punn',
     description: "Punn's programming blogs",
     site_url: WEBSITE_URL,
@@ -12,26 +14,20 @@ export async function GET() {
     image_url: `${WEBSITE_URL}/default-og.png`,
     pubDate: new Date(),
     copyright: `All rights reserved ${new Date().getFullYear()}`,
-  };
-
-  const feed = new RSS(feedOptions);
-  const allPosts = await getAllPost();
-
-  // Add each individual post to the feed.
-  allPosts.map((post) => {
-    feed.item({
-      title: post.title,
-      guid: `${WEBSITE_URL}${BLOG_URL}/${post.slug.current}`,
-      url: `${WEBSITE_URL}${BLOG_URL}/${post.slug.current}`,
-      description: post.excerpt,
-      date: post.publishedAt,
-      categories: post.tags?.map((tag) => tag.name),
-    });
   });
 
-  return new NextResponse(feed.xml(), {
-    headers: {
-      'Content-Type': 'application/rss+xml',
-    },
+  for (const post of getAllPosts()) {
+    feed.item({
+      title: post.title,
+      guid: `${WEBSITE_URL}${BLOG_URL}/${post.slug}`,
+      url: `${WEBSITE_URL}${BLOG_URL}/${post.slug}`,
+      description: post.excerpt,
+      date: post.publishedAt,
+      categories: post.tags.map((tag) => tag.name),
+    });
+  }
+
+  return new Response(feed.xml(), {
+    headers: { 'Content-Type': 'application/rss+xml' },
   });
 }

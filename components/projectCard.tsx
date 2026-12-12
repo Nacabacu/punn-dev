@@ -1,7 +1,7 @@
 import { faLink } from '@fortawesome/free-solid-svg-icons';
 import Image from 'next/image';
 
-import { Project } from '@/types/sanity';
+import { Project } from '@/lib/blog/types';
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
 import IconWrapper from './iconWrapper';
 import LinkWrapper from './linkWrapper';

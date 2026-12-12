@@ -1,8 +1,10 @@
+import { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+
 import BlogCard from '@/components/blogCard';
 import Header from '@/components/header';
 import { DEFAULT_OG_IMAGE, TAG_URL, WEBSITE_URL } from '@/const';
-import { getPostsByTag } from '@/lib/sanity';
-import NotFound from './not-found';
+import { getAllTags, getPostsByTag } from '@/lib/blog/content';
 
 interface Params {
   params: {
@@ -10,9 +12,11 @@ interface Params {
   };
 }
 
-export const revalidate = 60;
+export const dynamicParams = false;
 
-export async function generateMetadata({ params }: Params) {
+export const generateStaticParams = () => getAllTags().map(({ slug }) => ({ slug }));
+
+export function generateMetadata({ params }: Params): Metadata {
   return {
     title: `#${params.slug}`,
     description: `Posts with the tag ${params.slug}`,
@@ -33,18 +37,20 @@ export async function generateMetadata({ params }: Params) {
   };
 }
 
-const TagPage = async ({ params }: Params) => {
-  const postList = await getPostsByTag(params.slug);
+const TagPage = ({ params }: Params) => {
+  const posts = getPostsByTag(params.slug);
 
-  if (!postList || postList.length === 0) {
-    return NotFound();
+  if (posts.length === 0) {
+    notFound();
   }
 
   return (
     <>
       <Header title={`#${params.slug}`} />
       <div className="flex w-full flex-col gap-4">
-        {postList?.map((post) => <BlogCard key={post.slug.current} post={post} />)}
+        {posts.map((post) => (
+          <BlogCard key={post.slug} post={post} />
+        ))}
       </div>
     </>
   );

@@ -9,3 +9,47 @@ html.light > body {
 html.dark > body {
   background-color: #1a202c;
 }
+
+/* ---------- Blog: code blocks (Shiki dual theme) ---------- */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+  background-color: var(--shiki-light-bg);
+}
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark);
+  background-color: var(--shiki-dark-bg);
+}
+
+.code-block {
+  @apply my-6 max-w-[95vw] text-sm;
+}
+.code-block pre {
+  @apply overflow-x-auto rounded-md p-4 leading-6;
+}
+.code-block-title {
+  @apply w-fit rounded-t bg-primary px-2 py-1 text-sm text-white dark:bg-primaryDark;
+}
+.code-block-title + div pre {
+  @apply rounded-tl-none;
+}
+.code-block code {
+  counter-reset: line;
+}
+.code-block code > .line::before {
+  counter-increment: line;
+  content: counter(line);
+  @apply mr-4 inline-block w-4 select-none text-right opacity-30;
+}
+.code-block-copy {
+  @apply absolute right-2 top-2 rounded-md bg-background px-2 py-1 transition-colors hover:bg-primary hover:text-white dark:bg-backgroundDark dark:hover:bg-primaryDark;
+}
+
+/* ---------- Blog: mermaid ---------- */
+.mermaid-diagram {
+  @apply my-6 flex justify-center overflow-x-auto;
+}
+.mermaid-source {
+  @apply my-6 whitespace-pre text-sm opacity-60;
+}
