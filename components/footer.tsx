@@ -7,10 +7,7 @@ import Container from './container';
 
 const Footer = () => (
   <footer className="mt-20">
-    <Container className="border-border text-muted flex flex-col gap-3 border-t py-8 text-sm sm:flex-row sm:items-center sm:justify-between">
-      <span>
-        © {new Date().getFullYear()} {AUTHOR.name}
-      </span>
+    <Container className="border-border text-muted flex border-t py-8 text-sm">
       <nav className="flex gap-5">
         <Link href={TAG_URL} className="hover:text-fg transition-colors">
           Tags

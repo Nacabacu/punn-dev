@@ -17,8 +17,8 @@ const HomePage = () => {
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{AUTHOR.name}</h1>
         <p className="text-link mt-3 text-xl">{AUTHOR.role}</p>
         <p className="text-muted mt-5 max-w-lg leading-7">
-          I write about web development, security and the tools I use, plus whatever else interests
-          me at the moment.
+          I write about web development and the tools I use, plus whatever else interests me at the
+          moment.
         </p>
         <div className="mt-8">
           <SocialLinks />
