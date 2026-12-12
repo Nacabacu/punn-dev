@@ -104,3 +104,11 @@ export const getTag = (tagSlug: string): Tag | undefined =>
 export const getAllProjects = cache((): Project[] =>
   fs.existsSync(PROJECTS_FILE) ? JSON.parse(fs.readFileSync(PROJECTS_FILE, 'utf8')) : [],
 );
+
+/** Newer and older neighbours of a post, for "next / previous" links. */
+export const getAdjacentPosts = (slug: string): { newer?: PostMeta; older?: PostMeta } => {
+  const posts = getAllPosts();
+  const index = posts.findIndex((post) => post.slug === slug);
+  if (index === -1) return {};
+  return { newer: posts[index - 1], older: posts[index + 1] };
+};

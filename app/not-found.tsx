@@ -1,13 +1,16 @@
+import Footer from '@/components/footer';
+import Navbar from '@/components/navbar';
 import NotFoundTemplate from '@/components/notFoundTemplate';
 import { HOME_URL } from '@/const';
-import { faHouseChimney } from '@fortawesome/free-solid-svg-icons';
 
-const NotFound = () => {
-  return (
-    <div className="flex h-screen items-center justify-center">
-      <NotFoundTemplate notFoundMessage="404 Not Found :(" url={HOME_URL} icon={faHouseChimney} />
-    </div>
-  );
-};
+const NotFound = () => (
+  <div className="flex min-h-dvh flex-col">
+    <Navbar />
+    <main className="flex grow flex-col">
+      <NotFoundTemplate message="This page doesn't exist." url={HOME_URL} linkLabel="Back home" />
+    </main>
+    <Footer />
+  </div>
+);
 
 export default NotFound;

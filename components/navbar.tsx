@@ -1,53 +1,59 @@
 'use client';
 
-import { BLOGS_URL, HOME_URL } from '@/const';
 import clsx from 'clsx';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import LinkWrapper from './linkWrapper';
+
+import { BLOG_URL, BLOGS_URL, HOME_URL, TAG_URL } from '@/const';
+
+import Container from './container';
 import ThemeSwitch from './themeSwitch';
 import Webring from './webring';
 
 const LINKS = [
-  {
-    name: 'Home',
-    url: HOME_URL,
-    title: 'Home',
-  },
-  {
-    name: 'Blogs',
-    url: BLOGS_URL,
-    title: 'Blogs',
-  },
-  // {
-  //   name: 'Projects',
-  //   url: PROJECTS_URL,
-  // },
+  { name: 'Blog', url: BLOGS_URL, match: [BLOGS_URL, BLOG_URL] },
+  { name: 'Tags', url: TAG_URL, match: [TAG_URL] },
 ];
+
+const isActive = (pathname: string, prefixes: string[]) =>
+  prefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
 
 const Navbar = () => {
   const pathname = usePathname();
 
   return (
     <header
-      className={`fixed z-50 flex w-screen flex-col bg-background transition-colors dark:bg-backgroundDark ${clsx({ 'border-b border-dashed border-primary border-opacity-50 dark:border-primaryDark': pathname !== HOME_URL })}`}
+      className={clsx(
+        'bg-bg/80 sticky top-0 z-50 border-b backdrop-blur-md transition-colors',
+        pathname === HOME_URL ? 'border-transparent' : 'border-border',
+      )}
     >
-      <div className="my-4 flex justify-center leading-7">
-        <Webring />
-        <nav className="flex flex-1 justify-center gap-x-6 sm:gap-x-10">
-          {LINKS.map(({ name, url, title }) => (
-            <LinkWrapper key={name} url={url} title={title}>
-              <span
-                className={clsx('text-lg sm:text-xl', {
-                  'text-primary dark:text-primaryDark': pathname === url,
-                })}
+      <Container className="flex h-16 items-center justify-between">
+        <Link href={HOME_URL} className="text-lg font-semibold tracking-tight" title="Home">
+          punn<span className="text-accent">.</span>dev
+        </Link>
+        <nav className="flex items-center gap-1 sm:gap-2">
+          {LINKS.map(({ name, url, match }) => {
+            const active = isActive(pathname, match);
+            return (
+              <Link
+                key={name}
+                href={url}
+                aria-current={active ? 'page' : undefined}
+                className={clsx(
+                  'rounded-md px-2.5 py-1.5 text-sm transition-colors',
+                  active ? 'text-fg bg-surface font-medium' : 'text-muted hover:text-fg',
+                )}
               >
                 {name}
-              </span>
-            </LinkWrapper>
-          ))}
+              </Link>
+            );
+          })}
+          <span className="bg-border mx-1 h-5 w-px" aria-hidden />
+          <Webring />
+          <ThemeSwitch />
         </nav>
-        <ThemeSwitch />
-      </div>
+      </Container>
     </header>
   );
 };

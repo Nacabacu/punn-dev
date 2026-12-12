@@ -1,13 +1,9 @@
-const RootLayout = ({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) => {
-  return (
-    <>
-      <section className="mx-3 flex max-w-2xl flex-grow flex-col items-center">{children}</section>
-    </>
-  );
-};
+import type { ReactNode } from 'react';
 
-export default RootLayout;
+import Container from '@/components/container';
+
+const TabLayout = ({ children }: Readonly<{ children: ReactNode }>) => (
+  <Container className="flex grow flex-col">{children}</Container>
+);
+
+export default TabLayout;

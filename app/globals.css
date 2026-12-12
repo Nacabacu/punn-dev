@@ -1,16 +1,122 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
 
-html.light > body {
-  background-color: #c9d1d1;
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Same identity as before (teal-gray + blue in light, slate + orange in dark),
+ * tuned so text and links pass WCAG AA:
+ *   light: link #0057bd on #dde3e3 = 5.2:1 (the old #0070f3 on #c9d1d1 was 2.9:1)
+ *   dark:  link #ff8a3d on #1a202c = 7.0:1
+ * `accent` is the brand colour for fills/decoration; `link` is the accent used as text.
+ */
+:root {
+  --bg: #dde3e3;
+  --surface: #e9eeee;
+  --border: #c2cbcb;
+  --fg: #1c2427;
+  --muted: #4f5d63;
+  --accent: #0070f3;
+  --accent-fg: #ffffff;
+  --link: #0057bd;
+  --accent-soft: color-mix(in oklab, var(--accent) 12%, transparent);
+  color-scheme: light;
 }
 
-html.dark > body {
-  background-color: #1a202c;
+.dark {
+  --bg: #1a202c;
+  --surface: #212837;
+  --border: #2e3747;
+  --fg: #e6e9ee;
+  --muted: #9aa5b4;
+  --accent: #ff7113;
+  --accent-fg: #1a202c;
+  --link: #ff8a3d;
+  --accent-soft: color-mix(in oklab, var(--accent) 14%, transparent);
+  color-scheme: dark;
 }
 
-/* ---------- Blog: code blocks (Shiki dual theme) ---------- */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-link: var(--link);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@theme {
+  --breakpoint-xs: 420px;
+}
+
+@layer base {
+  html {
+    @apply bg-bg text-fg antialiased;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-bg font-sans transition-colors duration-200;
+  }
+
+  ::selection {
+    @apply bg-accent text-accent-fg;
+  }
+
+  :focus-visible {
+    @apply outline-accent outline-2 outline-offset-2;
+  }
+}
+
+/* ---------- Article typography ---------- */
+@utility prose-blog {
+  --tw-prose-body: var(--fg);
+  --tw-prose-headings: var(--fg);
+  --tw-prose-lead: var(--muted);
+  --tw-prose-links: var(--link);
+  --tw-prose-bold: var(--fg);
+  --tw-prose-counters: var(--accent);
+  --tw-prose-bullets: var(--accent);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--fg);
+  --tw-prose-quote-borders: var(--accent);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-code: var(--fg);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+
+  & a {
+    @apply decoration-1 underline-offset-4 transition-colors hover:decoration-2;
+  }
+  & :where(code):not(:where(pre code)) {
+    @apply border-border bg-surface rounded-md border px-1.5 py-0.5 font-normal;
+  }
+  & :where(code):not(:where(pre code))::before,
+  & :where(code):not(:where(pre code))::after {
+    content: none;
+  }
+  & blockquote {
+    @apply bg-accent-soft rounded-r-md py-1 font-normal not-italic;
+  }
+  & blockquote p::before,
+  & blockquote p::after {
+    content: none;
+  }
+  & figure:not(.code-block) figcaption {
+    @apply text-center;
+  }
+  & .heading-anchor {
+    @apply text-link;
+  }
+}
+
+/* ---------- Code blocks (Shiki dual theme) ---------- */
 .shiki,
 .shiki span {
   color: var(--shiki-light);
@@ -23,16 +129,13 @@ html.dark > body {
 }
 
 .code-block {
-  @apply my-6 max-w-[95vw] text-sm;
+  @apply border-border my-7 overflow-hidden rounded-lg border text-sm;
 }
 .code-block pre {
-  @apply overflow-x-auto rounded-md p-4 leading-6;
+  @apply overflow-x-auto p-4 font-mono leading-6;
 }
 .code-block-title {
-  @apply w-fit rounded-t bg-primary px-2 py-1 text-sm text-white dark:bg-primaryDark;
-}
-.code-block-title + div pre {
-  @apply rounded-tl-none;
+  @apply border-border bg-surface text-muted border-b px-4 py-2 font-mono text-xs;
 }
 .code-block code {
   counter-reset: line;
@@ -40,16 +143,24 @@ html.dark > body {
 .code-block code > .line::before {
   counter-increment: line;
   content: counter(line);
-  @apply mr-4 inline-block w-4 select-none text-right opacity-30;
+  @apply mr-5 inline-block w-4 text-right opacity-35 select-none;
 }
 .code-block-copy {
-  @apply absolute right-2 top-2 rounded-md bg-background px-2 py-1 transition-colors hover:bg-primary hover:text-white dark:bg-backgroundDark dark:hover:bg-primaryDark;
+  @apply border-border bg-surface text-muted hover:text-fg absolute top-2 right-2 grid size-8 place-items-center rounded-md border opacity-0 transition focus-visible:opacity-100;
+}
+.code-block:hover .code-block-copy {
+  @apply opacity-100;
+}
+@media (hover: none) {
+  .code-block-copy {
+    @apply opacity-100;
+  }
 }
 
-/* ---------- Blog: mermaid ---------- */
+/* ---------- Mermaid ---------- */
 .mermaid-diagram {
-  @apply my-6 flex justify-center overflow-x-auto;
+  @apply border-border bg-surface my-7 flex justify-center overflow-x-auto rounded-lg border p-4;
 }
 .mermaid-source {
-  @apply my-6 whitespace-pre text-sm opacity-60;
+  @apply border-border text-muted my-7 overflow-x-auto rounded-lg border border-dashed p-4 font-mono text-sm whitespace-pre;
 }

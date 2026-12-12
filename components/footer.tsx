@@ -1,44 +1,27 @@
-'use client';
+import Link from 'next/link';
 
-import { TAG_URL } from '@/const';
-import { hasVerticalScroll } from '@/utils/html';
-import { faHashtag, faUpLong } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
-import IconWrapper from './iconWrapper';
+import { AUTHOR, FEED_URL, TAG_URL } from '@/const';
 
-const Footer = () => {
-  const [hasScroll, setHasScroll] = useState(false);
-  const pathname = usePathname();
+import BackToTop from './backToTop';
+import Container from './container';
 
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
-  };
-
-  useEffect(() => {
-    setHasScroll(hasVerticalScroll());
-  }, [pathname]);
-
-  return (
-    <footer className="relative flex w-full justify-center py-8">
-      {hasScroll && (
-        <div
-          className="absolute right-10 cursor-pointer items-center space-x-2 leading-8 transition-colors hover:text-primary dark:hover:text-primaryDark"
-          onClick={scrollToTop}
-        >
-          <span className="hidden text-lg sm:inline">Back to top</span>
-          <FontAwesomeIcon className="" icon={faUpLong} />
-        </div>
-      )}
-      <span className="leading-8">
-        <IconWrapper url={TAG_URL} className="h-8 w-8" icon={faHashtag} title="Tags" />
-      </span>
-    </footer>
-  );
-};
+const Footer = () => (
+  <footer className="mt-20">
+    <Container className="border-border text-muted flex border-t py-8 text-sm">
+      <nav className="flex gap-5">
+        <Link href={TAG_URL} className="hover:text-fg transition-colors">
+          Tags
+        </Link>
+        <a href={FEED_URL} className="hover:text-fg transition-colors">
+          RSS
+        </a>
+        <a href={AUTHOR.github} className="hover:text-fg transition-colors">
+          GitHub
+        </a>
+      </nav>
+    </Container>
+    <BackToTop />
+  </footer>
+);
 
 export default Footer;

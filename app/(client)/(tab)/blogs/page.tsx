@@ -1,22 +1,33 @@
 import { Metadata } from 'next';
 
-import BlogCard from '@/components/blogCard';
 import Header from '@/components/header';
+import PostList from '@/components/postList';
 import { getAllPosts } from '@/lib/blog/content';
+import type { PostMeta } from '@/lib/blog/types';
 
 export const metadata: Metadata = {
   title: 'Blogs',
 };
+
+const groupByYear = (posts: PostMeta[]) =>
+  posts.reduce<Map<number, PostMeta[]>>((groups, post) => {
+    const year = new Date(post.publishedAt).getFullYear();
+    groups.set(year, [...(groups.get(year) ?? []), post]);
+    return groups;
+  }, new Map());
 
 const BlogsPage = () => {
   const posts = getAllPosts();
 
   return (
     <>
-      <Header title="Blogs" />
-      <div className="flex w-full flex-col gap-4">
-        {posts.map((post) => (
-          <BlogCard key={post.slug} post={post} />
+      <Header title="Blog" />
+      <div className="flex flex-col gap-10">
+        {[...groupByYear(posts)].map(([year, yearPosts]) => (
+          <section key={year}>
+            <h2 className="text-muted mb-2 font-mono text-sm">{year}</h2>
+            <PostList posts={yearPosts} />
+          </section>
         ))}
       </div>
     </>
