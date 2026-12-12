@@ -24,12 +24,13 @@ const metaAttributes: ShikiTransformer = {
 };
 
 /**
- * Theme colours that fall short of WCAG AA (4.5:1), or clash with the page, swapped per theme:
- * - github-light: the white background becomes a tint of the page surface; comments darken to stay AA on it.
- * - one-dark-pro: comments (3.7:1) and red tokens (4.4:1) lighten to pass AA on #282c34.
+ * Code blocks sit on --surface (globals.css), not the themes' own backgrounds. Token colours that
+ * fall short of WCAG AA (4.5:1) there are swapped per theme:
+ * - github-light on #e9eeee: comments, orange and red darken.
+ * - one-dark-pro on #212837: comments and red lighten.
  */
 const CODE_COLOR_REPLACEMENTS = {
-  'github-light': { '#fff': '#f4f7f7', '#ffffff': '#f4f7f7', '#6a737d': '#57606a' },
+  'github-light': { '#6a737d': '#57606a', '#e36209': '#a94a00', '#d73a49': '#c0313f' },
   'one-dark-pro': { '#7f848e': '#9da3ae', '#e06c75': '#ec8a92' },
 };
 

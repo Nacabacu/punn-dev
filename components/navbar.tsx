@@ -3,6 +3,7 @@
 import clsx from 'clsx';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useSyncExternalStore } from 'react';
 
 import { BLOG_URL, BLOGS_URL, HOME_URL, TAG_URL } from '@/const';
 
@@ -16,14 +17,25 @@ const LINKS = [{ name: 'Blog', url: BLOGS_URL, match: [BLOGS_URL, BLOG_URL, TAG_
 const isActive = (pathname: string, prefixes: string[]) =>
   prefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
 
+const subscribeScroll = (onChange: () => void) => {
+  window.addEventListener('scroll', onChange, { passive: true });
+  return () => window.removeEventListener('scroll', onChange);
+};
+
 const Navbar = () => {
   const pathname = usePathname();
+  // The bottom line marks content sliding under the sticky header, so it shows only once scrolled.
+  const scrolled = useSyncExternalStore(
+    subscribeScroll,
+    () => window.scrollY > 0,
+    () => false,
+  );
 
   return (
     <header
       className={clsx(
         'bg-bg/80 sticky top-0 z-50 border-b backdrop-blur-md transition-colors',
-        pathname === HOME_URL ? 'border-transparent' : 'border-border',
+        scrolled ? 'border-border' : 'border-transparent',
       )}
     >
       <Container className="flex h-16 items-center justify-between">
