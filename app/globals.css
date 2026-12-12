@@ -1,6 +1,37 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-background: #c9d1d1;
+  --color-backgroundDark: #1a202c;
+  --color-primary: #0070f3;
+  --color-primaryDark: #ff7113;
+  --color-secondary: #003675;
+  --color-secondaryDark: #fa9450;
+  --color-gray: #9ca3af;
+  --color-grayDark: #374151;
+  --color-grayCode: #282c34;
+  --color-grayProse: #d6d3d1;
+
+  --breakpoint-xs: 420px;
+}
+
+@utility transition-background-color {
+  transition-property: background-color;
+  transition-timing-function: var(--default-transition-timing-function);
+  transition-duration: var(--default-transition-duration);
+}
+
+.prose-stone {
+  --tw-prose-bullets: var(--color-primary);
+  --tw-prose-invert-bullets: var(--color-primaryDark);
+  --tw-prose-counters: var(--color-primary);
+  --tw-prose-invert-counters: var(--color-primaryDark);
+  --tw-prose-links: var(--color-primary);
+  --tw-prose-invert-links: var(--color-primaryDark);
+}
 
 html.light > body {
   background-color: #c9d1d1;
@@ -29,7 +60,7 @@ html.dark > body {
   @apply overflow-x-auto rounded-md p-4 leading-6;
 }
 .code-block-title {
-  @apply w-fit rounded-t bg-primary px-2 py-1 text-sm text-white dark:bg-primaryDark;
+  @apply bg-primary dark:bg-primaryDark w-fit rounded-t-sm px-2 py-1 text-sm text-white;
 }
 .code-block-title + div pre {
   @apply rounded-tl-none;
@@ -40,10 +71,10 @@ html.dark > body {
 .code-block code > .line::before {
   counter-increment: line;
   content: counter(line);
-  @apply mr-4 inline-block w-4 select-none text-right opacity-30;
+  @apply mr-4 inline-block w-4 text-right opacity-30 select-none;
 }
 .code-block-copy {
-  @apply absolute right-2 top-2 rounded-md bg-background px-2 py-1 transition-colors hover:bg-primary hover:text-white dark:bg-backgroundDark dark:hover:bg-primaryDark;
+  @apply bg-background hover:bg-primary dark:bg-backgroundDark dark:hover:bg-primaryDark absolute top-2 right-2 rounded-md px-2 py-1 transition-colors hover:text-white;
 }
 
 /* ---------- Blog: mermaid ---------- */
@@ -51,5 +82,5 @@ html.dark > body {
   @apply my-6 flex justify-center overflow-x-auto;
 }
 .mermaid-source {
-  @apply my-6 whitespace-pre text-sm opacity-60;
+  @apply my-6 text-sm whitespace-pre opacity-60;
 }

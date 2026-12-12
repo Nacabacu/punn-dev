@@ -10,8 +10,8 @@ interface NotFoundProps {
 
 const NotFoundTemplate = ({ notFoundMessage, url, icon }: NotFoundProps) => {
   return (
-    <div className="flex h-full flex-grow flex-col items-center justify-center bg-background dark:bg-backgroundDark">
-      <div className="text-2xl font-extrabold text-primary dark:text-primaryDark">
+    <div className="bg-background dark:bg-backgroundDark flex h-full grow flex-col items-center justify-center">
+      <div className="text-primary dark:text-primaryDark text-2xl font-extrabold">
         {notFoundMessage}
       </div>
       <LinkWrapper url={url}>

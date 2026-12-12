@@ -2,33 +2,22 @@
 
 import { faMoon, faSun } from '@fortawesome/free-solid-svg-icons';
 import { useTheme } from 'next-themes';
-import { useEffect, useState } from 'react';
+
 import IconWrapper from './iconWrapper';
 
+/** Icons are swapped with the `dark:` variant, so this renders correctly before hydration. */
 const ThemeSwitch = () => {
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    const matchMedia = window.matchMedia('(prefers-color-scheme: dark)');
-
-    if (theme === 'system') {
-      matchMedia.matches ? setTheme('dark') : setTheme('light');
-    }
-
-    setMounted(true);
-  }, [setTheme, theme]);
-
-  if (!mounted) {
-    return null;
-  }
+  const { resolvedTheme, setTheme } = useTheme();
 
   return (
     <button
-      className="mr-6 flex items-center text-primary dark:text-primaryDark sm:mr-8"
-      onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+      type="button"
+      aria-label="Toggle dark mode"
+      className="text-primary dark:text-primaryDark mr-6 flex items-center sm:mr-8"
+      onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
     >
-      <IconWrapper icon={theme === 'dark' ? faSun : faMoon} className="h-8 w-8 text-2xl" />
+      <IconWrapper icon={faMoon} className="h-8 w-8 text-2xl dark:hidden" />
+      <IconWrapper icon={faSun} className="hidden h-8 w-8 text-2xl dark:flex" />
     </button>
   );
 };

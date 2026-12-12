@@ -22,7 +22,7 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
           className="translate-all rounded-md border ease-in-out hover:opacity-70"
         />
       </LinkWrapper>
-      <div className="flex flex-grow flex-col justify-between">
+      <div className="flex grow flex-col justify-between">
         <div className="flex justify-between truncate">
           <h2 className="text-lg sm:text-xl">{project.name}</h2>
         </div>

@@ -12,12 +12,12 @@ const BlogCard = ({ post }: BlogCardProps) => {
     <div className="flex gap-3">
       <time
         dateTime={post.publishedAt}
-        className="min-w-24 text-sm leading-7 text-primary dark:text-primaryDark"
+        className="text-primary dark:text-primaryDark min-w-24 text-sm leading-7"
       >
         {formatDate(post.publishedAt)}
       </time>
       <Link href={`${BLOG_URL}/${post.slug}`}>
-        <h2 className="text-lg hover:text-primary dark:hover:text-primaryDark">{post.title}</h2>
+        <h2 className="hover:text-primary dark:hover:text-primaryDark text-lg">{post.title}</h2>
       </Link>
     </div>
   );

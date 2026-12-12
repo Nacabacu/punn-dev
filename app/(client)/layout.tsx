@@ -7,10 +7,10 @@ const RootLayout = ({
   children: React.ReactNode;
 }>) => {
   return (
-    <div className="flex min-h-screen flex-col bg-background transition-background-color dark:bg-backgroundDark">
-      <div className="flex flex-grow flex-col">
+    <div className="bg-background transition-background-color dark:bg-backgroundDark flex min-h-screen flex-col">
+      <div className="flex grow flex-col">
         <Navbar />
-        <main className="mt-16 flex flex-grow justify-center">{children}</main>
+        <main className="mt-16 flex grow justify-center">{children}</main>
       </div>
       <Footer />
     </div>

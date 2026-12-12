@@ -29,7 +29,7 @@ const Navbar = () => {
 
   return (
     <header
-      className={`fixed z-50 flex w-screen flex-col bg-background transition-colors dark:bg-backgroundDark ${clsx({ 'border-b border-dashed border-primary border-opacity-50 dark:border-primaryDark': pathname !== HOME_URL })}`}
+      className={`bg-background dark:bg-backgroundDark fixed z-50 flex w-screen flex-col transition-colors ${clsx({ 'border-primary/50 dark:border-primaryDark border-b border-dashed': pathname !== HOME_URL })}`}
     >
       <div className="my-4 flex justify-center leading-7">
         <Webring />

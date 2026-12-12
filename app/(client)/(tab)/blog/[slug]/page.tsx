@@ -9,9 +9,7 @@ import { renderMarkdown } from '@/lib/blog/render';
 import { formatDate } from '@/utils/date';
 
 interface Params {
-  params: {
-    slug: string;
-  };
+  params: Promise<{ slug: string }>;
 }
 
 export const dynamicParams = false;
@@ -19,7 +17,8 @@ export const dynamicParams = false;
 export const generateStaticParams = () => getAllPosts().map(({ slug }) => ({ slug }));
 
 export async function generateMetadata({ params }: Params): Promise<Metadata | undefined> {
-  const post = getPost(params.slug);
+  const { slug } = await params;
+  const post = getPost(slug);
   if (!post) {
     return;
   }
@@ -46,7 +45,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata | u
 }
 
 const BlogPage = async ({ params }: Params) => {
-  const post = getPost(params.slug);
+  const { slug } = await params;
+  const post = getPost(slug);
   if (!post) {
     notFound();
   }
@@ -65,10 +65,10 @@ const BlogPage = async ({ params }: Params) => {
   return (
     <>
       <Header title={post.title} />
-      <time dateTime={post.publishedAt} className="text-center text-primary dark:text-primaryDark">
+      <time dateTime={post.publishedAt} className="text-primary dark:text-primaryDark text-center">
         {formatDate(post.publishedAt)}
       </time>
-      <div className="mb-8 mt-4 text-center">
+      <div className="mt-4 mb-8 text-center">
         {post.tags.map((tag) => (
           <TagButton key={tag.slug} name={tag.name} slug={tag.slug} />
         ))}

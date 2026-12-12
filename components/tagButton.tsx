@@ -20,7 +20,7 @@ const TagButton = ({ name, slug, count, className }: TagProps) => {
   return (
     <Link href={`${TAG_URL}/${slug}`} title={`Tag ${name}`}>
       <span
-        className={`${baseStyle} ${className} transition-background-color hover:bg-primary hover:text-white dark:hover:bg-primaryDark`}
+        className={`${baseStyle} ${className} transition-background-color hover:bg-primary dark:hover:bg-primaryDark hover:text-white`}
       >
         {formatText()}
       </span>
