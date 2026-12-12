@@ -2,7 +2,7 @@
 title: "Enhance OAuth 2.0 Token Security with Demonstration of Proof-of-Possession (DPoP)"
 ogTitle: "Enhance OAuth 2.0 Token Security with Demonstration of Proof-of-Possession (DPoP) 🔐"
 publishedAt: 2024-07-28T04:15:10.056Z
-excerpt: ""
+excerpt: "When someone steals your access token, they can use it to access your restricted resources. In this blog, I'll explain how DPoP, an extension of OAuth 2.0, enhances token security."
 tags: ["Web Security", "OAuth 2.0"]
 ---
 

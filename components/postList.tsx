@@ -2,14 +2,23 @@ import Link from 'next/link';
 
 import { BLOG_URL } from '@/const';
 import type { PostMeta } from '@/lib/blog/types';
-import { formatDate } from '@/utils/date';
+import { formatDate, formatDayMonth } from '@/utils/date';
 
 interface PostListProps {
   posts: PostMeta[];
   showExcerpt?: boolean;
+  /** One level below the section heading the list sits under. */
+  headingAs?: 'h2' | 'h3';
+  /** Inside a year group the year is already shown, so dates drop it. */
+  dateFormat?: 'full' | 'dayMonth';
 }
 
-const PostList = ({ posts, showExcerpt = true }: PostListProps) => (
+const PostList = ({
+  posts,
+  showExcerpt = true,
+  headingAs: Title = 'h3',
+  dateFormat = 'full',
+}: PostListProps) => (
   <ul className="-mx-3 flex flex-col">
     {posts.map((post) => (
       <li key={post.slug}>
@@ -19,21 +28,23 @@ const PostList = ({ posts, showExcerpt = true }: PostListProps) => (
         >
           <time
             dateTime={post.publishedAt}
-            className="text-muted shrink-0 pt-0.5 font-mono text-sm sm:w-28"
+            className={`text-muted shrink-0 pt-0.5 font-mono text-sm ${dateFormat === 'full' ? 'sm:w-28' : 'sm:w-16'}`}
           >
-            {formatDate(post.publishedAt)}
+            {dateFormat === 'full'
+              ? formatDate(post.publishedAt)
+              : formatDayMonth(post.publishedAt)}
           </time>
           <div className="min-w-0">
-            <h2 className="group-hover:text-link font-medium text-pretty transition-colors">
+            <Title className="group-hover:text-link font-medium transition-colors">
               {post.title}
               {post.draft && (
                 <span className="bg-accent-soft text-link ml-2 rounded px-1.5 py-0.5 align-middle font-mono text-[10px] uppercase">
                   draft
                 </span>
               )}
-            </h2>
+            </Title>
             {showExcerpt && post.excerpt && (
-              <p className="text-muted mt-1 line-clamp-2 text-sm">{post.excerpt}</p>
+              <p className="text-muted mt-1 line-clamp-2 max-w-[68ch] text-sm">{post.excerpt}</p>
             )}
           </div>
         </Link>

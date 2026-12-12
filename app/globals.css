@@ -72,6 +72,19 @@
   :focus-visible {
     @apply outline-accent outline-2 outline-offset-2;
   }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  figcaption {
+    text-wrap: pretty;
+  }
 }
 
 /* ---------- Article typography ---------- */
@@ -85,12 +98,18 @@
   --tw-prose-bullets: var(--accent);
   --tw-prose-hr: var(--border);
   --tw-prose-quotes: var(--fg);
-  --tw-prose-quote-borders: var(--accent);
+  --tw-prose-quote-borders: transparent;
   --tw-prose-captions: var(--muted);
   --tw-prose-code: var(--fg);
   --tw-prose-th-borders: var(--border);
   --tw-prose-td-borders: var(--border);
 
+  & h2 {
+    @apply mt-[2.2em] mb-[0.7em];
+  }
+  & h3 {
+    @apply mt-[1.9em] mb-[0.5em];
+  }
   & a {
     @apply decoration-1 underline-offset-4 transition-colors hover:decoration-2;
   }
@@ -102,13 +121,13 @@
     content: none;
   }
   & blockquote {
-    @apply bg-accent-soft rounded-r-md py-1 font-normal not-italic;
+    @apply bg-accent-soft rounded-md border-0 px-5 py-1 font-normal not-italic;
   }
   & blockquote p::before,
   & blockquote p::after {
     content: none;
   }
-  & figure:not(.code-block) figcaption {
+  & figure:not(.code-block, .not-prose) figcaption {
     @apply text-center;
   }
   & .heading-anchor {
@@ -117,15 +136,17 @@
 }
 
 /* ---------- Code blocks (Shiki dual theme) ---------- */
+/* Token colours come from the Shiki themes; the box itself uses --surface, like diagrams. */
+.shiki {
+  background-color: var(--surface);
+}
 .shiki,
 .shiki span {
   color: var(--shiki-light);
-  background-color: var(--shiki-light-bg);
 }
 .dark .shiki,
 .dark .shiki span {
   color: var(--shiki-dark);
-  background-color: var(--shiki-dark-bg);
 }
 
 .code-block {
@@ -159,7 +180,20 @@
 
 /* ---------- Mermaid ---------- */
 .mermaid-diagram {
-  @apply border-border bg-surface my-7 flex justify-center overflow-x-auto rounded-lg border p-4;
+  @apply border-border bg-surface my-7 flex justify-center rounded-lg border p-4;
+}
+/* Expanded diagram: a centred in-page popup; the diagram inside keeps its natural size. */
+.mermaid-dialog {
+  @apply border-border bg-surface text-fg m-auto max-h-[90dvh] max-w-[95vw] overflow-auto rounded-xl border p-0 shadow-2xl;
+}
+.mermaid-dialog::backdrop {
+  background: color-mix(in oklab, black 60%, transparent);
+}
+.mermaid-dialog svg {
+  max-width: none;
+}
+html:has(.mermaid-dialog[open]) {
+  overflow: hidden;
 }
 .mermaid-source {
   @apply border-border text-muted my-7 overflow-x-auto rounded-lg border border-dashed p-4 font-mono text-sm whitespace-pre;

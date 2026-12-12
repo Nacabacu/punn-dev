@@ -23,6 +23,17 @@ const metaAttributes: ShikiTransformer = {
   },
 };
 
+/**
+ * Code blocks sit on --surface (globals.css), not the themes' own backgrounds. Token colours that
+ * fall short of WCAG AA (4.5:1) there are swapped per theme:
+ * - github-light on #e9eeee: comments, orange and red darken.
+ * - one-dark-pro on #212837: comments and red lighten.
+ */
+const CODE_COLOR_REPLACEMENTS = {
+  'github-light': { '#6a737d': '#57606a', '#e36209': '#a94a00', '#d73a49': '#c0313f' },
+  'one-dark-pro': { '#7f848e': '#9da3ae', '#e06c75': '#ec8a92' },
+};
+
 /** Build-time syntax highlighting with light/dark themes; no highlighter shipped to the browser. */
 export const codePlugin = definePlugin({
   name: 'code',
@@ -32,6 +43,7 @@ export const codePlugin = definePlugin({
       {
         themes: { light: 'github-light', dark: 'one-dark-pro' },
         defaultColor: false,
+        colorReplacements: CODE_COLOR_REPLACEMENTS,
         fallbackLanguage: 'text',
         parseMetaString,
         transformers: [metaAttributes],

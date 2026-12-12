@@ -25,7 +25,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(WEBSITE_URL),
   title: {
-    default: 'Punn a full stack developer',
+    default: 'Punn Nararatwong, a full stack developer',
     template: '%s | punn.dev',
   },
   keywords: [

@@ -5,17 +5,22 @@ import { AUTHOR, FEED_URL, TAG_URL } from '@/const';
 import BackToTop from './backToTop';
 import Container from './container';
 
+const LINK = 'hover:text-fg -my-2 inline-block py-2 transition-colors';
+
 const Footer = () => (
   <footer className="mt-20">
-    <Container className="border-border text-muted flex border-t py-8 text-sm">
-      <nav className="flex gap-5">
-        <Link href={TAG_URL} className="hover:text-fg transition-colors">
+    <Container>
+      <nav
+        aria-label="Footer"
+        className="border-border text-muted flex gap-6 border-t py-8 text-sm"
+      >
+        <Link href={TAG_URL} className={LINK}>
           Tags
         </Link>
-        <a href={FEED_URL} className="hover:text-fg transition-colors">
+        <a href={FEED_URL} className={LINK}>
           RSS
         </a>
-        <a href={AUTHOR.github} className="hover:text-fg transition-colors">
+        <a href={AUTHOR.github} className={LINK}>
           GitHub
         </a>
       </nav>
