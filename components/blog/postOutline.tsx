@@ -76,14 +76,17 @@ const PostOutline = ({ items, endId }: PostOutlineProps) => {
     () => false,
   );
 
-  // The current section is the last heading that has scrolled up past the header line.
+  // The current section is the last heading at or above the line where a clicked heading lands
+  // (the page's scroll-padding-top), so following an outline link marks that link, not the one before.
   const activeId = useSyncExternalStore(
     subscribe,
     () => {
+      const landing =
+        parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || HEADER_OFFSET;
       let current = items[0]?.id ?? '';
       for (const item of items) {
         const heading = document.getElementById(item.id);
-        if (heading && heading.getBoundingClientRect().top <= HEADER_OFFSET + 24) current = item.id;
+        if (heading && heading.getBoundingClientRect().top <= landing + 8) current = item.id;
       }
       return current;
     },

@@ -9,7 +9,7 @@ export interface HeadingProps extends ComponentPropsWithoutRef<'h2'> {
  * The glyph is hidden from screen readers; the link is named by its aria-label.
  */
 const Heading = ({ as: Tag, id, children, className, ...props }: HeadingProps) => (
-  <Tag id={id} className={`group scroll-mt-24 ${className ?? ''}`} {...props}>
+  <Tag id={id} className={`group ${className ?? ''}`} {...props}>
     {children}
     {id && (
       <a
