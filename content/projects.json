@@ -25,6 +25,6 @@
     "visibility": "private",
     "name": "My Money",
     "description": "A one-person finance dashboard: net worth, investments, debts, budget, retirement and tax.",
-    "image": "/images/projects/my-money/card.jpg"
+    "image": "/images/projects/my-money/card-hidden.jpg"
   }
 ]
