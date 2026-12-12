@@ -110,7 +110,7 @@ const MermaidDiagram = ({ chart, label }: MermaidDiagramProps) => {
     return (
       <figure className="not-prose my-7">
         {failed && (
-          <figcaption className="text-muted mb-2 text-sm">
+          <figcaption className="text-muted mb-2 text-left text-sm">
             This diagram couldn&apos;t be drawn, so its source is shown instead.
           </figcaption>
         )}
@@ -127,7 +127,7 @@ const MermaidDiagram = ({ chart, label }: MermaidDiagramProps) => {
         aria-label={name}
         dangerouslySetInnerHTML={{ __html: svg }}
       />
-      <figcaption className="text-muted mt-2 flex flex-wrap items-start gap-x-5 gap-y-1 text-sm">
+      <figcaption className="text-muted mt-2 flex flex-wrap items-start gap-x-5 gap-y-1 text-left text-sm">
         {fullSizeUrl && (
           <a
             href={fullSizeUrl}

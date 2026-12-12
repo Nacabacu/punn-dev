@@ -5,8 +5,7 @@ import TextLink from '@/components/textLink';
 import { AUTHOR, BLOGS_URL } from '@/const';
 import { getAllPosts } from '@/lib/blog/content';
 
-// While there are only a few posts, home lists them all and the "All posts" link stays hidden.
-const LATEST_POSTS = 5;
+const LATEST_POSTS = 3;
 
 const HomePage = () => {
   const allPosts = getAllPosts();
@@ -33,7 +32,7 @@ const HomePage = () => {
               </TextLink>
             )}
           </div>
-          <PostList posts={posts} />
+          <PostList posts={posts} showExcerpt={false} />
         </section>
       )}
     </Container>
