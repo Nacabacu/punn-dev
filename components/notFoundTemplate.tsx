@@ -1,17 +1,19 @@
 import Link from 'next/link';
 
-interface NotFoundTemplateProps {
-  message: string;
-  /** The first link is the primary way forward. */
-  links: { url: string; label: string }[];
-}
+import { BLOGS_URL, HOME_URL } from '@/const';
 
-const NotFoundTemplate = ({ message, links }: NotFoundTemplateProps) => (
-  <div className="flex grow flex-col items-center justify-center py-24 text-center">
+const LINKS = [
+  { url: BLOGS_URL, label: 'Browse all posts' },
+  { url: HOME_URL, label: 'Back home' },
+];
+
+const NotFoundTemplate = () => (
+  <div className="flex grow flex-col items-center justify-center px-6 py-24 text-center">
     <p className="text-accent font-mono text-6xl font-bold">404</p>
-    <h1 className="mt-4 text-xl font-semibold">{message}</h1>
+    <h1 className="mt-4 max-w-md text-xl font-semibold">Nothing here but an empty &lt;div&gt;.</h1>
+    <p className="text-muted mt-2 text-sm">The page you asked for doesn&apos;t exist.</p>
     <div className="mt-8 flex flex-wrap justify-center gap-3">
-      {links.map(({ url, label }, i) => (
+      {LINKS.map(({ url, label }, i) => (
         <Link
           key={url}
           href={url}
