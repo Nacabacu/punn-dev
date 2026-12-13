@@ -70,7 +70,7 @@ const AdjacentLink = ({
   );
 
 // Short posts don't need an outline; it appears once a post has this many sections.
-const OUTLINE_MIN_HEADINGS = 4;
+const OUTLINE_MIN_HEADINGS = 3;
 
 const BlogPage = async ({ params }: Params) => {
   const { slug } = await params;
