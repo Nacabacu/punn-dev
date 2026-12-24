@@ -58,6 +58,8 @@ const AdjacentLink = ({
   post ? (
     <Link
       href={`${BLOG_URL}/${post.slug}`}
+      data-track="adjacent_post_clicked"
+      data-track-post={post.slug}
       className={`group border-border hover:border-accent flex flex-1 flex-col gap-1 rounded-lg border p-4 transition-colors ${align === 'right' ? 'sm:text-right' : ''}`}
     >
       <span className="text-muted font-mono text-xs">{label}</span>

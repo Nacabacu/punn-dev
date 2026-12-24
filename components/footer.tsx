@@ -17,10 +17,16 @@ const Footer = () => (
         <Link href={TAG_URL} className={LINK}>
           Tags
         </Link>
-        <a href={FEED_URL} className={LINK}>
+        <a href={FEED_URL} className={LINK} data-track="rss_clicked">
           RSS
         </a>
-        <a href={AUTHOR.github} className={LINK}>
+        <a
+          href={AUTHOR.github}
+          className={LINK}
+          data-track="social_link_clicked"
+          data-track-platform="GitHub"
+          data-track-location="footer"
+        >
           GitHub
         </a>
       </nav>

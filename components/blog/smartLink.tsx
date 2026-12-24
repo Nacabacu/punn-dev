@@ -13,7 +13,14 @@ const SmartLink = ({ href = '', children, ...props }: ComponentPropsWithoutRef<'
   }
 
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-track="article_link_clicked"
+      data-track-url={href}
+      {...props}
+    >
       {children}
     </a>
   );

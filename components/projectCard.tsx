@@ -38,6 +38,9 @@ const PublicCard = ({ project }: { project: PublicProject }) => (
     ) : (
       <a
         href={project.url}
+        data-track="project_link_clicked"
+        data-track-project={project.name}
+        data-track-target="site"
         target="_blank"
         rel="noopener noreferrer"
         tabIndex={-1}
@@ -61,6 +64,9 @@ const PublicCard = ({ project }: { project: PublicProject }) => (
         ) : (
           <a
             href={project.url}
+            data-track="project_link_clicked"
+            data-track-project={project.name}
+            data-track-target="site"
             target="_blank"
             rel="noopener noreferrer"
             title={`Visit ${project.name}`}
@@ -72,6 +78,9 @@ const PublicCard = ({ project }: { project: PublicProject }) => (
         )}
         <a
           href={project.githubUrl}
+          data-track="project_link_clicked"
+          data-track-project={project.name}
+          data-track-target="source"
           target="_blank"
           rel="noopener noreferrer"
           title={`${project.name} source on GitHub`}
