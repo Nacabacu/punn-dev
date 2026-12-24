@@ -25,6 +25,7 @@ const CopyCodeButton = () => {
       ref={ref}
       type="button"
       onClick={handleCopy}
+      data-track="code_copied"
       className="code-block-copy"
       title={copied ? 'Copied' : 'Copy to clipboard'}
       aria-label={copied ? 'Copied' : 'Copy to clipboard'}

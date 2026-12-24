@@ -39,6 +39,8 @@ const OutlineList = ({
         <li key={item.id} className={item.depth === 3 ? 'pl-4' : undefined}>
           <a
             href={`#${item.id}`}
+            data-track="outline_link_clicked"
+            data-track-section={item.text}
             tabIndex={tabbable ? undefined : -1}
             aria-current={active ? 'location' : undefined}
             className={clsx(

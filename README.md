@@ -28,4 +28,5 @@ frontmatter, images, code blocks, Mermaid diagrams and how to add a markdown plu
 | `lib/blog/render.tsx` | Markdown → React pipeline (unified)                                    |
 | `lib/blog/plugins/`   | Built-in markdown plugins: gfm, mermaid, headings, image, links, code  |
 | `components/blog/`    | Components the markdown renders into (code block, mermaid, image, ...) |
+| `utils/analytics.ts`  | PostHog in cookieless mode; add `data-track` to an element to name it  |
 | `app/globals.css`     | Design tokens (light/dark), article typography, code block styles      |

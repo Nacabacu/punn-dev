@@ -18,6 +18,9 @@ const SocialLinks = () => (
       <li key={label}>
         <a
           href={url}
+          data-track="social_link_clicked"
+          data-track-platform={label}
+          data-track-location="home"
           title={label === 'Email' ? AUTHOR.email : undefined}
           target={url.startsWith('mailto:') ? undefined : '_blank'}
           rel="noopener noreferrer"

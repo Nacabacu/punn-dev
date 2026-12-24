@@ -17,7 +17,13 @@ export const YouAreHereTrigger = ({
   className?: string;
   label?: string;
 }) => (
-  <button type="button" onClick={open} title={label} className={clsx('cursor-pointer', className)}>
+  <button
+    type="button"
+    onClick={open}
+    title={label}
+    className={clsx('cursor-pointer', className)}
+    data-track="easter_egg_opened"
+  >
     {children}
   </button>
 );

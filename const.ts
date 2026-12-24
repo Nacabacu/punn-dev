@@ -8,6 +8,12 @@ export const WEBSITE_URL =
   process.env.NODE_ENV === 'development' ? 'http://localhost:3000' : 'https://punn.dev';
 export const DEFAULT_OG_IMAGE = `${WEBSITE_URL}/api/og`;
 
+/** Public values: the token can only send events, and it ships in the browser bundle. */
+export const POSTHOG = {
+  token: 'phc_BeN3svjNNe3cbTLJxXXfjPKM7YbX9HvErvGB3S9exwC3',
+  host: 'https://eu.i.posthog.com',
+};
+
 export const AUTHOR = {
   name: 'Punn Nararatwong',
   role: 'a full stack developer',

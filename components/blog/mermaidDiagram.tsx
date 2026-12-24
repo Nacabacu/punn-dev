@@ -134,6 +134,8 @@ const MermaidDiagram = ({ chart, label }: MermaidDiagramProps) => {
       <figcaption className="text-muted mt-2 flex flex-wrap items-start gap-x-5 gap-y-1 text-left text-sm">
         <button
           type="button"
+          data-track="diagram_expanded"
+          data-track-diagram={label}
           onClick={() => {
             setExpanded(true);
             dialogRef.current?.showModal();
